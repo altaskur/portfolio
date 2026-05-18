@@ -18,9 +18,9 @@ export const identity = {
 
 // ─── Sobre mí — párrafos de AboutSection ─────────────────────────────────────
 export const aboutParagraphs = [
-  "Trabajo con Angular en proyectos de largo recorrido: arquitectura inicial, evolución de versiones, SSR, accesibilidad no cosmética. Lo que me gusta de ese tipo de proyectos es que te obligan a operar lo que construyes, no solo entregarlo.",
-  "Fuera del trabajo mantengo un homelab pequeño — reverse proxy, CI/CD propio, Home Assistant, modelos locales. No para añadirlo al CV, sino porque es la forma más directa de entender cómo funciona la infraestructura que normalmente das por sentada.",
-  "La IA la uso como herramienta: copiloto para lo rutinario, revisión manual para lo que importa. Hasta ahora el balance es positivo.",
+  "Desarrollador frontend especializado en Angular. Remoto desde Alicante.",
+  "Trabajo en aplicaciones de largo recorrido donde la complejidad está en mantener, escalar y no romper lo existente.",
+  "Me muevo entre arquitectura, estado, accesibilidad y decisiones que impactan directamente en producto.",
 ];
 
 // ─── Skills — secciones de AboutSection + skills.json en terminal ─────────────
@@ -33,38 +33,31 @@ export const skills = {
   explorando: ["React", "Vue", "FastAPI", "PostgreSQL"],
 };
 
-// ─── Experiencia — logros de ExperienceSection + cv.txt en terminal ───────────
-export const logros: { categoria: string; items: string[] }[] = [
+// ─── Experiencia — ExperienceSection + cv.txt en terminal ────────────────────
+export interface ExperienceEntry {
+  role:     string;
+  company:  string;
+  location: string;
+  period:   string;
+  items:    string[];
+  stack:    string;
+}
+
+export const experiencia: ExperienceEntry[] = [
   {
-    categoria: "Angular enterprise",
+    role:     "Frontend Developer",
+    company:  "CONVOTIS Iberia",
+    location: "Remoto",
+    period:   "ago 2024 – actualidad",
     items: [
-      "Referente técnico en proyecto de largo recorrido del sector agrotech: fases sucesivas con Angular 18, 19, 20 y 21 (+ SSR), levantando la arquitectura frontend inicial y manteniéndola a lo largo de cada evolución.",
-      "Lighthouse > 90% en Performance, Accesibilidad, Best Practices y SEO en aplicación pública tras refactor completo en Angular 21 con SSR.",
-      "Continuidad técnica y conocimiento de dominio en proyecto micro-frontend de ~9 meses con equipo muy cambiante.",
+      "Herramientas internas agrotech para digitalizar y unificar flujos que antes dependían de Excel y múltiples aplicaciones.",
+      "Angular v17+ con Signals y standalone components en dos proyectos principales.",
+      "Implementación de SSR en proyecto clave con requisitos reales de accesibilidad (WCAG 2.1/2.2).",
+      "Gestión de estado combinando Signals + RxJS en escenarios complejos.",
+      "Adaptaciones y limitaciones sobre PrimeNG + mantenimiento del Design System con Storybook.",
+      "Trabajo directo con backend (.NET).",
     ],
-  },
-  {
-    categoria: "Accesibilidad",
-    items: [
-      "Impulso por iniciativa propia de la accesibilidad web: auditorías multi-herramienta (Lighthouse, WAVE, IBM Equal Access) y negociación con diseño para corregir violaciones WCAG.",
-    ],
-  },
-  {
-    categoria: "Gestión y transversalidad",
-    items: [
-      "Gestión de hasta 5 proyectos en paralelo durante Q2 2025 sin romper entregas.",
-      "Mentoring cross-equipo en Angular 19/20 a compañeros de otros proyectos.",
-      "Auditoría cross-equipo con detección y escalado de problemas de backend en un proyecto externo.",
-    ],
-  },
-  {
-    categoria: "Iniciativa técnica",
-    items: [
-      "Refactor completo del frontend de una aplicación interna con alta deuda técnica: análisis, planificación y ejecución autónoma desde cero.",
-      "Investigación y resolución autónoma de un problema persistente de autoplay de vídeo en tablets: análisis de causa raíz, solución aplicada y documentada.",
-      "App móvil multi-idioma para tablets con Ionic + Angular, desarrollada con fidelidad al diseño y soporte completo de i18n.",
-      "Investigación técnica sobre selección de stack CSS y setup de calidad de código (Husky/ESLint/Prettier), publicada en Dev.to.",
-    ],
+    stack: "Angular · Signals · SSR · PrimeNG · Storybook · RxJS",
   },
 ];
 

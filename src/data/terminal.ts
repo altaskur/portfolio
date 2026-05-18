@@ -6,7 +6,7 @@
  * el git log narrativo y las taglines del banner de bienvenida.
  */
 
-import { identity, aboutParagraphs, skills, logros, socials } from "./site";
+import { identity, aboutParagraphs, skills, experiencia, socials } from "./site";
 
 export const terminalData = {
   identity: {
@@ -61,11 +61,11 @@ export const terminalData = {
     web:      identity.web,
   },
 
-  // experience/cv.txt — los logros del site, agrupados por categoría
-  experience: logros.map((g) => ({
-    role:    g.categoria,
-    period:  "2024 → hoy",
-    bullets: g.items,
+  // experience/cv.txt — entrada de trabajo actual
+  experience: experiencia.map((e) => ({
+    role:    `${e.role} · ${e.company}`,
+    period:  e.period,
+    bullets: [...e.items, `Stack: ${e.stack}`],
   })),
 
   /**
