@@ -15,7 +15,8 @@ export const identity = {
 
 export const aboutParagraphs = [
   "Desarrollador frontend especializado en Angular. Remoto desde Alicante.",
-  "Entre posts, charlas y proyectos voy dejando lo que hago.",
+  "Trabajo en aplicaciones de largo recorrido donde la complejidad está en mantener, escalar y no romper lo existente.",
+  "Me muevo entre arquitectura, estado, accesibilidad y decisiones que impactan directamente en producto.",
 ];
 
 export const skills = {
@@ -26,37 +27,31 @@ export const skills = {
   explorando: ["React", "Vue", "FastAPI", "PostgreSQL"],
 };
 
-export const logros: { categoria: string; items: string[] }[] = [
+// ─── Experiencia ──────────────────────────────────────────────────────────────
+export interface ExperienceEntry {
+  role:     string;
+  company:  string;
+  location: string;
+  period:   string;
+  items:    string[];
+  stack:    string;
+}
+
+export const experiencia: ExperienceEntry[] = [
   {
-    categoria: "Angular enterprise",
+    role:     "Frontend Developer",
+    company:  "CONVOTIS Iberia",
+    location: "Remoto",
+    period:   "ago 2024 – actualidad",
     items: [
-      "Desarrollo frontend en proyecto agrotech con Angular (versiones 18-21 + SSR): desde arquitectura inicial hasta mantenimiento en cada ciclo de evolución.",
-      "Lighthouse > 90% en Performance, Accesibilidad, Best Practices y SEO en aplicación pública (Angular 21 + SSR).",
-      "Micro-frontend de ~9 meses con equipo muy cambiante: entregas continuas sin perder contexto de dominio.",
+      "Herramientas internas agrotech para digitalizar y unificar flujos que antes dependían de Excel y múltiples aplicaciones.",
+      "Angular v17+ con Signals y standalone components en dos proyectos principales.",
+      "Implementación de SSR en proyecto clave con requisitos reales de accesibilidad (WCAG 2.1/2.2).",
+      "Gestión de estado combinando Signals + RxJS en escenarios complejos.",
+      "Adaptaciones y limitaciones sobre PrimeNG + mantenimiento del Design System con Storybook.",
+      "Trabajo directo con backend (.NET).",
     ],
-  },
-  {
-    categoria: "Accesibilidad",
-    items: [
-      "Auditorías de accesibilidad con Lighthouse, WAVE e IBM Equal Access; corrección de violaciones WCAG coordinando con diseño.",
-    ],
-  },
-  {
-    categoria: "Equipo",
-    items: [
-      "Hasta 5 proyectos en paralelo durante Q2 2025 sin romper entregas.",
-      "Mentoring cross-equipo en Angular 19/20 a compañeros de otros proyectos.",
-      "Auditoría cross-equipo con detección y escalado de problemas de backend en un proyecto externo.",
-    ],
-  },
-  {
-    categoria: "Iniciativa técnica",
-    items: [
-      "Refactor completo de una aplicación interna con alta deuda técnica: análisis y ejecución autónoma.",
-      "Debug de autoplay en tablets: análisis de causa raíz y solución documentada.",
-      "App móvil multi-idioma para tablets con Ionic + Angular, con soporte completo de i18n.",
-      "Investigación técnica sobre selección de stack CSS y setup de calidad de código (Husky/ESLint/Prettier), publicada en Dev.to.",
-    ],
+    stack: "Angular · Signals · SSR · PrimeNG · Storybook · RxJS",
   },
 ];
 

@@ -1,10 +1,12 @@
 /**
- * src/data/terminal.ts -- logica de presentacion de la terminal interactiva.
- * NO contiene datos propios. Todo viene de site.ts.
- * El gitLog se genera dinamicamente en Terminal.astro desde blog + talks.
+ * src/data/terminal.ts — datos exclusivos de la terminal interactiva.
+ *
+ * El grueso del contenido (skills, experience, socials, about, identity)
+ * viene de src/data/site.ts. Aquí solo vive lo específico de la terminal:
+ * el git log narrativo y las taglines del banner de bienvenida.
  */
 
-import { identity, aboutParagraphs, skills, logros, socials, taglines, talks } from "./site";
+import { identity, aboutParagraphs, skills, experiencia, socials, taglines, talks } from "./site";
 
 export const terminalData = {
   identity: {
@@ -14,8 +16,9 @@ export const terminalData = {
     taglines,
   },
 
+  // about.txt — los mismos párrafos que AboutSection, adaptados a ancho de terminal
   about: [
-    `${identity.name} -- ${identity.handle}`,
+    `${identity.name} — ${identity.handle}`,
     `${identity.role} · ${identity.location} · remoto`,
     "",
     ...aboutParagraphs.flatMap((p) => {
@@ -34,7 +37,7 @@ export const terminalData = {
       lines.push("");
       return lines;
     }),
-    ...talks.map((t) => `${t.role} ${t.event} -- "${t.title}".`),
+    ...talks.map((t) => `${t.role} ${t.event} — "${t.title}".`),
     `${identity.status}.`,
   ],
 
@@ -49,9 +52,41 @@ export const terminalData = {
     web:      identity.web,
   },
 
-  experience: logros.map((g) => ({
-    role:    g.categoria,
-    period:  "2024 -> hoy",
-    bullets: g.items,
+  // experience/cv.txt — entrada de trabajo actual
+  experience: experiencia.map((e) => ({
+    role:    `${e.role} · ${e.company}`,
+    period:  e.period,
+    bullets: [...e.items, `Stack: ${e.stack}`],
   })),
+
+  gitLog: [
+    {
+      hash: "a4f8c12",
+      ref:  "(HEAD → main)",
+      date: "may 2026",
+      msg:  "feat: angular dev en producción · SSR · Signals · a11y",
+      sub:  "Angular 18-21 · WCAG 2.1/2.2 · enterprise",
+    },
+    {
+      hash: "7dc14e0",
+      ref:  "",
+      date: "nov 2025",
+      msg:  "talk: DevFest Alicante 2025",
+      sub:  "IA aplicada al flujo de desarrollo",
+    },
+    {
+      hash: "3b92f11",
+      ref:  "",
+      date: "2024",
+      msg:  "chore: primer deploy angular en enterprise",
+      sub:  "Angular 18 · primeras PRs en producción",
+    },
+    {
+      hash: "0000001",
+      ref:  "(origin/vida)",
+      date: "Alicante",
+      msg:  "init: empezando esto del código",
+      sub:  "curiosidad · café · html en notepad++",
+    },
+  ],
 };

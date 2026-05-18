@@ -1,5 +1,4 @@
 ---
-
 ---
 
 <section
@@ -30,12 +29,8 @@
 			Isaac Julián Pavón Ruiz
 		</p>
 
-		<p
-			id="hero-p1"
-			class="hero-scroll-out mt-2 text-lg text-gray-300 font-light leading-relaxed max-w-2xl opacity-0"
-		>
-			Trabajo con Angular en proyectos enterprise: arquitectura, SSR y
-			accesibilidad, con IA integrada en el flujo de desarrollo.
+		<p id="hero-p1" class="hero-scroll-out mt-2 text-lg text-gray-300 font-light leading-relaxed max-w-2xl opacity-0">
+			Trabajo con Angular en proyectos de largo recorrido: arquitectura inicial, SSR y accesibilidad.
 		</p>
 
 		<div class="mt-8 border-l-2 border-accent/30 pl-6 space-y-2">
@@ -58,6 +53,12 @@
 				class="group relative inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-mono font-bold text-black transition-all hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-gray-950"
 			>
 				Ver proyectos
+			</a>
+			<a
+				href="#about"
+				class="group inline-flex items-center gap-2 rounded-lg border border-gray-700 bg-gray-800/50 px-6 py-3 text-sm font-mono text-gray-300 transition-all hover:border-accent hover:text-white focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-gray-950"
+			>
+				↓ Explorar
 			</a>
 			<a
 				href="#social"
@@ -176,21 +177,10 @@
 				(el as HTMLElement).style.opacity = "1";
 			});
 	} else {
-		// ── Salida: fade-out scrub al hacer scroll ──────────────────────
-		// IMPORTANTE: se registra ANTES que la entrada para que el scrub
-		// capture los valores FROM explícitos (fromTo) y no los del CSS.
-		// Bug original: .to() capturaba opacity:0 del CSS como FROM,
-		// haciendo que la interpolación fuera siempre 0→0 y el texto
-		// quedara invisible durante todo el scroll.
 		const scrollTl = gsap.timeline({
 			scrollTrigger: {
 				trigger: "#hero",
 				start: "top top",
-				// "bottom top": el fade termina cuando el hero ha salido
-				// completamente del viewport (scrollY ≈ 100vh).
-				// Con "bottom center" el fade acababa a ~50vh, haciendo
-				// que el texto fuera invisible mientras el hero era visible
-				// al volver desde secciones inferiores.
 				end: "bottom top",
 				scrub: 1,
 				invalidateOnRefresh: true,
@@ -199,7 +189,7 @@
 
 		scrollTl.fromTo(
 			".hero-scroll-out",
-			{ opacity: 1, y: 0 }, // FROM explícito: texto visible
+			{ opacity: 1, y: 0 },
 			{
 				opacity: 0,
 				y: -30,
@@ -208,14 +198,6 @@
 			},
 		);
 
-		// ── Entrada: solo si cargamos desde el top ─────────────────────
-		// En reload con scroll > 0 el scrub ya posiciona el estado correcto;
-		// lanzar la entrada también generaría un conflicto visual.
-		// La comprobación con scrollY < 50 falla en hash-navigation:
-		// el browser ejecuta el script antes de saltar al hash,
-		// lanzando la entrada incluso cuando se carga en #social.
-		// Revisar el hash es más fiable: si hay hash ≠ vacío, se carga
-		// en una sección concreta → no hay que mostrar la entrada del hero.
 		const hasDeepLink =
 			window.location.hash &&
 			window.location.hash !== "" &&
@@ -261,7 +243,6 @@
 					"-=0.25",
 				);
 
-			// FAB entrance solo en carga desde top
 			gsap.from("#fab-ai-trigger", {
 				scale: 0,
 				opacity: 0,
@@ -270,12 +251,10 @@
 				ease: "back.out(1.7)",
 			});
 		} else {
-			// Deep-link o reload con scroll: visibilidad inmediata sin animación
 			gsap.set(".hero-scroll-out", { opacity: 1, y: 0 });
 			gsap.set("#fab-ai-trigger", { scale: 1, opacity: 1 });
 		}
 
-		// ── Mobile: re-calcular triggers si cambia el viewport (URL bar) ─
 		if (window.visualViewport) {
 			let lastVpHeight = window.visualViewport.height;
 			window.visualViewport.addEventListener("resize", () => {
@@ -289,7 +268,6 @@
 		}
 	}
 
-	// AI Terminal trigger
 	const triggerAI = () => {
 		if (typeof (window as any).openTerminal === "function") {
 			(window as any).openTerminal();

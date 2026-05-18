@@ -1,5 +1,5 @@
 ---
-import { logros } from "../data/site";
+import { experiencia } from "../data/site";
 ---
 
 <section id="experience" class="px-4 py-20 md:px-10" aria-labelledby="experience-heading">
@@ -8,25 +8,27 @@ import { logros } from "../data/site";
         <h2 id="experience-heading" class="text-3xl font-bold text-white md:text-5xl">
             <span class="text-accent">03.</span> Experiencia
         </h2>
-        <span class="hidden font-mono text-sm text-gray-400 md:block">Consultora tecnológica · 2024 – presente</span>
+        <span class="hidden font-mono text-sm text-gray-400 md:block">{experiencia[0].company} · {experiencia[0].period}</span>
     </div>
 
     <div class="space-y-16">
-        {logros.map(grupo => (
+        {experiencia.map(entry => (
             <div class="exp-group grid gap-6 md:grid-cols-[220px_1fr] opacity-0 translate-y-10">
                 <div class="pt-1">
-                    <span class="text-xs font-mono text-accent uppercase tracking-widest">
-                        {grupo.categoria}
-                    </span>
+                    <p class="text-sm font-semibold text-white">{entry.role}</p>
+                    <p class="font-mono text-xs text-gray-400 mt-1">{entry.company} · {entry.location}</p>
+                    <p class="font-mono text-xs text-gray-500 mt-0.5">{entry.period}</p>
                 </div>
-                <ul class="space-y-4">
-                    {grupo.items.map(item => (
-                        <li class="flex gap-3 text-gray-400 leading-relaxed">
-                            <span class="text-accent mt-1 shrink-0" aria-hidden="true">→</span>
-                            <span>{item}</span>
-                        </li>
-                    ))}
-                </ul>
+                <div>
+                    <ul class="space-y-4">
+                        {entry.items.map(item => (
+                            <li class="text-gray-400 leading-relaxed">
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="mt-6 font-mono text-sm text-gray-500">Stack: {entry.stack}</p>
+                </div>
             </div>
         ))}
     </div>
