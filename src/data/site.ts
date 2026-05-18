@@ -16,7 +16,7 @@ export const identity = {
 export const aboutParagraphs = [
   "Desarrollador frontend especializado en Angular. Remoto desde Alicante.",
   "Trabajo en aplicaciones de largo recorrido donde la complejidad está en mantener, escalar y no romper lo existente.",
-  "Me muevo entre arquitectura, estado, accesibilidad y decisiones que impactan directamente en producto.",
+  "Fuera del entorno laboral suelo estar montando cosas: homelab, IA local, tooling, IoT o aplicaciones propias. Parte de eso acaba en posts, charlas o proyectos.",
 ];
 
 export const skills = {
@@ -44,11 +44,12 @@ export const experiencia: ExperienceEntry[] = [
     location: "Remoto",
     period:   "ago 2024 – actualidad",
     items: [
-      "Herramientas internas agrotech para digitalizar y unificar flujos que antes dependían de Excel y múltiples aplicaciones.",
+      "Desarrollo de herramientas internas agrotech para sustituir procesos basados en Excel y aplicaciones dispersas.",
       "Angular v17+ con Signals y standalone components en dos proyectos principales.",
       "Implementación de SSR en proyecto clave con requisitos reales de accesibilidad (WCAG 2.1/2.2).",
       "Gestión de estado combinando Signals + RxJS en escenarios complejos.",
-      "Adaptaciones y limitaciones sobre PrimeNG + mantenimiento del Design System con Storybook.",
+      "Resolución de problemas de estado y rendimiento en tablas y formularios complejos con lógica dinámica.",
+      "Adaptación y extensión de componentes PrimeNG para encajar con el Design System.",
       "Trabajo directo con backend (.NET).",
     ],
     stack: "Angular · Signals · SSR · PrimeNG · Storybook · RxJS",
