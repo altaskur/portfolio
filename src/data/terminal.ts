@@ -12,6 +12,7 @@ export const terminalData = {
   identity: {
     handle:   identity.handle,
     name:     identity.name,
+    role:     identity.role,
     location: identity.location,
     taglines,
   },
@@ -48,7 +49,6 @@ export const terminalData = {
     linkedin: socials.find((s) => s.name === "LinkedIn")!.url.replace("https://", ""),
     devto:    socials.find((s) => s.name === "Dev.to")!.url.replace("https://", ""),
     bluesky:  socials.find((s) => s.name === "BlueSky")!.url.replace("https://", ""),
-    email:    identity.email,
     web:      identity.web,
   },
 

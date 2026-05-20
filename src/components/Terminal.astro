@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { terminalData } from "../data/terminal";
+import pkg from "../../package.json";
 
 const blogPosts = await getCollection("blog", ({ data }) => !data.draft);
 const projectPosts = await getCollection("projects");
@@ -28,6 +29,7 @@ const gitLog = sortedPosts.map((p, i) => ({
 
 const payload = {
   ...terminalData,
+  version: pkg.version,
   gitLog,
   blog: sortedPosts.map((p) => ({
     id: p.id.replace(/\.(md|mdx)$/, ""),
@@ -92,7 +94,7 @@ const payload = {
           <span class="w-3 h-3 rounded-full bg-blue-500/60"></span>
         </div>
         <span class="font-mono text-[11px] text-gray-500 select-none"
-          >ssh altaskur@portfolio.dev</span
+          >ssh {terminalData.identity.handle}@{terminalData.contact.web}</span
         >
       </div>
       <div class="flex items-center gap-3">
@@ -217,7 +219,7 @@ const payload = {
     fs["~/README.md"] = {
       type: "file",
       content: [
-        "# altaskur.dev",
+        `# ${DATA.contact.web}`,
         "",
         `Portfolio de ${DATA.identity.name}.`,
         "Construido con Astro, Tailwind y café.",
@@ -275,14 +277,15 @@ const payload = {
     expLines.push("  · Desarrollo de Aplicaciones Web");
     fs["~/experience/cv.txt"] = { type: "file", content: expLines.join("\n") };
 
-    // blog/ — igual que la página /blog: altaskur.dev/ + dev.to/
-    fs["~/blog"] = { type: "dir", children: ["altaskur.dev", "dev.to"] };
+    // blog/ — igual que la página /blog: {web}/ + dev.to/
+    const blogLocalDir = DATA.contact.web;
+    fs["~/blog"] = { type: "dir", children: [blogLocalDir, "dev.to"] };
 
-    // blog/altaskur.dev/ — posts locales de Astro content
+    // blog/{web}/ — posts locales de Astro content
     const localBlogFiles = DATA.blog.map((p) => `${p.id}.md`);
-    fs["~/blog/altaskur.dev"] = { type: "dir", children: localBlogFiles };
+    fs[`~/blog/${blogLocalDir}`] = { type: "dir", children: localBlogFiles };
     DATA.blog.forEach((p) => {
-      fs[`~/blog/altaskur.dev/${p.id}.md`] = {
+      fs[`~/blog/${blogLocalDir}/${p.id}.md`] = {
         type: "file",
         content: [
           `# ${p.title}`,
@@ -290,7 +293,7 @@ const payload = {
           "",
           p.description,
           "",
-          `→ altaskur.dev/blog/${p.id}`,
+          `→ ${DATA.contact.web}/blog/${p.id}`,
         ].join("\n"),
         url: `/blog/${p.id}`,
       };
@@ -357,7 +360,7 @@ const payload = {
   // ─── Prompt label ───────────────────────────────────────────────────────────
   function updatePrompt() {
     const display = cwd === "~" ? "~" : cwd.replace("~/", "~/");
-    promptLabel.textContent = `altaskur@portfolio:${display}$`;
+    promptLabel.textContent = `${DATA.identity.handle}@portfolio:${display}$`;
   }
 
   // ─── Output rendering ───────────────────────────────────────────────────────
@@ -623,7 +626,7 @@ const payload = {
       case "pwd":
         appendLines([
           makeLine(" ", "blank"),
-          makeLine(`/home/altaskur${cwd === "~" ? "" : cwd.slice(1)}`, "out"),
+          makeLine(`/home/${DATA.identity.handle}${cwd === "~" ? "" : cwd.slice(1)}`, "out"),
           makeLine(" ", "blank"),
         ]);
         break;
@@ -631,9 +634,9 @@ const payload = {
       case "whoami":
         appendLines([
           makeLine(" ", "blank"),
-          makeLine("Isaac Julián Pavón Ruiz", "accent"),
-          makeLine("Frontend Engineer · Alicante · remoto", "out"),
-          makeLine("Angular · WCAG 2.1/2.2 · Homelab · DevFest 2025", "dim"),
+          makeLine(DATA.identity.name, "accent"),
+          makeLine(`${DATA.identity.role} · ${DATA.identity.location} · remoto`, "out"),
+          makeLine(DATA.identity.taglines[0], "dim"),
           makeLine(" ", "blank"),
         ]);
         break;
@@ -657,7 +660,7 @@ const payload = {
               makeLine(`commit ${c.hash} ${c.ref}`, i === 0 ? "accent" : "dim"),
             );
             lines.push(
-              makeLine(`Author: Isaac Julián <altaskur@gmail.com>`, "dim"),
+              makeLine(`Author: ${DATA.identity.name}`, "dim"),
             );
             lines.push(makeLine(`Date:   ${c.date}`, "dim"));
             lines.push(makeLine(" ", "blank"));
@@ -730,7 +733,7 @@ const payload = {
           ),
           makeLine(" ", "blank"),
           makeLine(
-            "ISAAC(1)           altaskur.dev v2.0.1          ISAAC(1)",
+            `ISAAC(1)           ${DATA.contact.web} v${DATA.version}          ISAAC(1)`,
             "dim",
           ),
           makeLine(" ", "blank"),
@@ -809,7 +812,7 @@ const payload = {
   async function syncDevto(): Promise<number> {
     try {
       const res = await fetch(
-        "https://dev.to/api/articles?username=altaskur&per_page=30",
+        `https://dev.to/api/articles?username=${DATA.identity.handle}&per_page=30`,
         { signal: AbortSignal.timeout(5000) },
       );
       if (!res.ok) return 0;
@@ -839,7 +842,7 @@ const payload = {
           content: [
             `# ${p.title}`,
             `Publicado: ${p.date} · ${p.tag}`,
-            `Fuente: dev.to/altaskur`,
+            `Fuente: ${DATA.contact.devto}`,
             "",
             p.description,
             "",
@@ -887,7 +890,7 @@ const payload = {
     sshLine.innerHTML = `<span class="text-blue-600">$ </span><span id="boot-type"></span><span class="inline-block w-2 h-3.5 bg-blue-500/80 align-text-bottom ml-px boot-cursor"></span>`;
     output.appendChild(sshLine);
     const bootType = document.getElementById("boot-type")!;
-    await typeInto(bootType, "ssh altaskur@portfolio.dev", 42);
+    await typeInto(bootType, `ssh ${DATA.identity.handle}@${DATA.contact.web}`, 42);
     await pause(250);
 
     // Remove cursor
@@ -896,7 +899,7 @@ const payload = {
     await pause(150);
 
     // 2. Connecting line
-    const connLine = makeLine("Connecting to altaskur@portfolio.dev...", "dim");
+    const connLine = makeLine(`Connecting to ${DATA.identity.handle}@${DATA.contact.web}...`, "dim");
     output.appendChild(connLine);
     gsap.from(connLine, { opacity: 0, duration: 0.2 });
     await pause(200);
@@ -940,15 +943,15 @@ const payload = {
     await pause(400);
 
     // 5. Sync dev.to en paralelo con el banner
-    const syncLine = makeLine("Syncing dev.to/altaskur...", "dim");
+    const syncLine = makeLine(`Syncing ${DATA.contact.devto}...`, "dim");
     output.appendChild(syncLine);
     gsap.from(syncLine, { opacity: 0, duration: 0.2 });
 
     const syncPromise = syncDevto().then((count) => {
       syncLine.textContent =
         count > 0
-          ? `dev.to/altaskur — ${count} artículos sincronizados`
-          : "dev.to/altaskur — sin conexión, modo local";
+          ? `${DATA.contact.devto} — ${count} artículos sincronizados`
+          : `${DATA.contact.devto} — sin conexión, modo local`;
       gsap.fromTo(syncLine, { opacity: 0.4 }, { opacity: 1, duration: 0.3 });
     });
 
@@ -961,7 +964,7 @@ const payload = {
     const banner = [
       makeLine(" ", "blank"),
       makeLine("  ┌─────────────────────────────────────┐", "dim"),
-      makeLine("  │   altaskur@portfolio.dev  v2.0.1   │", "accent"),
+      makeLine(`  │   ${DATA.identity.handle}@${DATA.contact.web}  v${DATA.version}   │`, "accent"),
       makeLine(padded, "dim"),
       makeLine("  └─────────────────────────────────────┘", "dim"),
       makeLine(" ", "blank"),
