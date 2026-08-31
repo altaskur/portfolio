@@ -39,16 +39,13 @@ En la arquitectura de Atanor Memoriae, utilizamos un enfoque híbrido: Qdrant se
 
 ## Arquitectura de Capas: Gestionando el "Context Budget"
 
-La clave no es conseguir que el modelo tenga acceso a toda nuestra información, sino decidir qué información merece entrar en cada llamada. Para solucionar el problema de la saturación, gestiono el prompt en tres capas distintas, cada una con una estabilidad y función diferente:
+La clave no es conseguir que el modelo tenga acceso a toda nuestra información, sino decidir qué información merece entrar en cada llamada. Para solucionar el problema de la saturación, gestiono el prompt en tres capas distintas, cada una con una estabilidad y función diferente.
 
-1. **Capa de Identidad (Alta estabilidad)** — Es la configuración fija: normas de comportamiento, tono y preferencias del autor. Es como habla el LLM y debe estar siempre presente.
+La **Capa de Identidad** es la más estable: aquí vive la configuración fija, esas normas de comportamiento, tono y preferencias del autor que definen cómo habla el LLM. Es como la voz que nunca cambia, y debe estar siempre presente en cada interacción.
 
-2. **Capa de Memoria/RAG (Variable)** — Aquí van los fragmentos recuperados por los embeddings. Para no saturar el modelo, aplicamos un proceso de refinamiento en tres pasos:
-   - **Filtros de Metadatos:** Antes de buscar por similitud, filtramos por criterios duros (ej. "solo documentos del Proyecto A" o "solo notas de este año"). Es una regla de ingeniería básica: utiliza filtros deterministas cuando tienes información determinista.
-   - **Scoring y Re-ranking:** Una vez obtenidos los candidatos, podemos combinar diferentes señales de relevancia —como similitud, recencia o prioridad— y volver a ordenar los resultados antes de construir el contexto final.
-   - **Context Budget:** Finalmente, recortamos o eliminamos los fragmentos más lejanos para asegurar que el contenido quepa en la ventana de tokens del modelo seleccionado.
+Luego está la **Capa de Memoria/RAG**, que es completamente variable. Aquí van los fragmentos recuperados por los embeddings, pero aquí viene lo interesante: para no saturar al modelo, aplicamos un proceso de refinamiento que funciona en tres pasos. Primero, los **Filtros de Metadatos** actúan como guardianes, filtrando por criterios duros antes de buscar por similitud. Imagina que solo quieres documentos del Proyecto A o notas de este año; es una regla de ingeniería básica: utiliza filtros deterministas cuando tienes información determinista. Después viene el **Scoring y Re-ranking**, donde combinamos diferentes señales de relevancia —similitud, recencia, prioridad— y volvemos a ordenar los resultados antes de construir el contexto final. Y finalmente, el **Context Budget** nos obliga a ser implacables: recortamos o eliminamos los fragmentos más lejanos para asegurar que el contenido quepa en la ventana de tokens del modelo seleccionado.
 
-3. **Capa de Historial (Volátil)** — Se mantienen las últimas interacciones para que el sistema no pierda el hilo de la conversación actual.
+Por último, la **Capa de Historial** es volátil, pero crucial. Se mantienen las últimas interacciones para que el sistema no pierda el hilo de la conversación actual. Sin ella, estaríamos condenados a recordar solo lo que cabe en un prompt, sin contexto de lo que acaba de pasar.
 
 ## Resumen del flujo
 
