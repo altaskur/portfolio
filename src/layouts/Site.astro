@@ -7,8 +7,12 @@ interface Props {
   title: string;
   description: string;
   moments?: string[];
+  image?: string;
+  ogType?: "website" | "article";
 }
-const { title, description, moments = [] } = Astro.props;
+const { title, description, moments = [], image = "/og/home.png", ogType = "website" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, "https://altaskur.dev").href;
+const ogImage = image.startsWith("http") ? image : `https://altaskur.dev${image}`;
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -18,13 +22,16 @@ const year = new Date().getFullYear();
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content={description}>
-<meta property="og:type" content="website">
+<meta property="og:type" content={ogType}>
+<meta property="og:url" content={canonical}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:image" content="/og/home.png">
+<meta property="og:image" content={ogImage}>
+<meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content={ogImage}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://altaskur.dev/">
+<link rel="canonical" href={canonical}>
 <meta name="theme-color" content="#0b1026">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -81,6 +88,9 @@ const year = new Date().getFullYear();
     <link rel="modulepreload" href="/assets/moments/lib.js">
     {moments.map((id) => <link rel="modulepreload" href={`/assets/moments/${id}/moment.js`} />)}
   </Fragment>
+)}
+{import.meta.env.PROD && (
+  <script is:inline src="https://cdn.tempooanalytics.eu/analytics.js" data-site="altaskur---portfolio-j3Z9VQ" data-key="LcIZ32VeSrT_pX-AgK65638hUjAVp8HJQUe0xAkHBxw"></script>
 )}
 <slot name="head" />
 </head>

@@ -23,7 +23,7 @@ export interface Video {
 
 const PLAYLIST_ID = "PLlgeLnJGwhJHCo99dHeQsQoIWi4Elj_W8";
 
-export async function getArticles(limit = 3): Promise<Article[]> {
+export async function getArticles(limit = 3, devtoPerPage = 6): Promise<Article[]> {
   const local = (await getCollection("blog", ({ data }) => !data.draft)).map((post) => ({
     title: post.data.title,
     description: post.data.description,
@@ -38,7 +38,7 @@ export async function getArticles(limit = 3): Promise<Article[]> {
 
   let devto: Article[] = [];
   try {
-    const res = await fetch("https://dev.to/api/articles?username=altaskur&per_page=6");
+    const res = await fetch(`https://dev.to/api/articles?username=altaskur&per_page=${devtoPerPage}`);
     if (res.ok) {
       const data = await res.json();
       devto = data.map((a: any) => ({
