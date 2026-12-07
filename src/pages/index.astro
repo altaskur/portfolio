@@ -55,6 +55,7 @@ const stack: T[][] = [
         <p class="hero__lead">Integro LLMs y agentes en un equipo internacional de IA y automatización. Vengo del frontend con Angular, la accesibilidad sigue siendo lo mío y en casa monto IA que corre en local.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://www.linkedin.com/in/isaac-juli%C3%A1n/" rel="me noopener" target="_blank">Escríbeme en LinkedIn<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="/cv.pdf" download>Descargar CV (PDF)</a>
           <a class="btn btn--secondary" href="#proyectos">Ver mis proyectos</a>
         </div>
         <p class="hero__proof">Elda (Alicante), en remoto desde 2024. Ponente en DevFest Alicante 2025.</p>
@@ -179,19 +180,21 @@ const stack: T[][] = [
           <div class="hx-text">
             <p class="t-label hx-anim">Infraestructura · GitOps sin nube</p>
             <h3 class="hx-anim">Homelab</h3>
-            <p class="hx-anim">Un clúster Kubernetes (k3s) sobre mini PCs, solo con software libre. Forgejo guarda el código, Argo CD despliega lo que entra, Cilium mueve la red y Prometheus con Grafana vigilan. Vuelve solo tras un corte de luz y crecer es enchufar otro nodo. Una antena recibe aviones por ADS-B y satélites, y cambia sola entre los dos.</p>
+            <p class="hx-anim">Un clúster Kubernetes (k3s) sobre mini PCs, solo con software libre. Forgejo guarda el código, Argo CD despliega lo que entra, Cilium mueve la red y Prometheus con Grafana vigilan. Vuelve solo tras un corte de luz y está pensado para crecer añadiendo nodos. Una antena recibe aviones por ADS-B y satélites, y cambia sola entre los dos.</p>
             <ul class="hx-tags hx-anim"><li>k3s</li><li>Argo CD</li><li>Forgejo</li><li>Cilium</li><li>Grafana</li></ul>
-            <a class="hx-link hx-anim" href={postUrl("homelab")}>Leer cómo lo monté</a>
+            <a class="hx-link hx-anim" href={postUrl("homelab")}>Así empezó: la primera versión del homelab</a>
           </div>
-          <div class="hx-vis hx-anim" role="img" aria-label="Un cambio sale de Forgejo, Argo CD lo despliega en tres nodos y un radar muestra aviones cerca">
+          <div class="hx-vis hx-anim" role="img" aria-label="Un cambio sale de Forgejo y Argo CD lo despliega en los cuatro nodos del clúster; aparte, el PC con GPU corre los modelos de Tanuki. Un radar muestra aviones cerca">
             <div class="vx-lab" aria-hidden="true">
               <div>
                 <div class="lb-flow"><span>Forgejo</span><span>Argo CD</span><span>k3s</span><i class="lb-pulse"></i></div>
                 <div class="lb-nodes">
-                  <div class="lb-node"><i class="lb-led"></i>nodo-1<small>control</small></div>
-                  <div class="lb-node"><i class="lb-led"></i>nodo-2<small>apps</small></div>
-                  <div class="lb-node"><i class="lb-led lb-led--pink"></i>nodo-3<small>IA</small></div>
+                  <div class="lb-node"><i class="lb-led lb-led--pink"></i>node04<small>control-plane</small></div>
+                  <div class="lb-node"><i class="lb-led"></i>node01<small>apps y backup</small></div>
+                  <div class="lb-node"><i class="lb-led"></i>node03<small>apps pesadas</small></div>
+                  <div class="lb-node"><i class="lb-led"></i>node05<small>apps</small></div>
                 </div>
+                <div class="lb-ext"><i class="lb-led lb-led--pink"></i>PC con GPU<small>modelos de Tanuki, fuera del clúster</small></div>
               </div>
               <div class="lb-radar">
                 <div class="lb-sweep"></div>
@@ -255,7 +258,7 @@ const stack: T[][] = [
             <span class="tl-when">2024 – 2026</span>
             <h3>Frontend con Angular</h3>
             <ul>
-              <li>Referente técnico de un producto agrotecnológico de principio a fin: levanté su arquitectura en Angular con SSR, la mantuve de la versión 18 a la 21 y hoy está en producción, con sus componentes documentados en Storybook.</li>
+              <li>Referente técnico de un producto agrotecnológico de principio a fin: levanté su arquitectura en Angular con SSR, la mantuve en sucesivas fases con Angular 18 a 21 y hoy está en producción, con sus componentes documentados en Storybook.</li>
               <li>Una app multiidioma para tablets con Ionic que usan equipos comerciales de varios países, y un frontend generado con IA que reconstruí hasta pasar de 90 en las cuatro categorías de Lighthouse.</li>
               <li>Empujé la accesibilidad WCAG 2.1 y 2.2 por iniciativa propia y negocié con diseño quitar patrones que la rompían.</li>
             </ul>
@@ -307,7 +310,7 @@ const stack: T[][] = [
   <section class="sc" id="forma" data-big-scene="full-stop-floods" data-big-scene-opts='{"cut": true, "hold": 2}' style="--h: 1" aria-labelledby="forma-h">
     <div class="sc__stage">
       <h2 class="dfs__line" id="forma-h">Software que aguanta años.</h2>
-      <p class="dfs__sub">Accesible de serie, tipado y probado, en cambios pequeños que se revisan en diez minutos.</p>
+      <p class="dfs__sub">Accesible de serie, tipado y probado.</p>
     </div>
   </section>
 

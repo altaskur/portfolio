@@ -50,6 +50,8 @@ const year = new Date().getFullYear();
   html .footer__legal { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: nowrap; }
   html .footer__fine { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
   html .footer__legal .socials { flex: none; }
+  /* el botón del CV, bajo el grande de contacto: a su tamaño, no a lo ancho */
+  .closing__cta > .btn--secondary { align-self: flex-start; }
   html .footer__legal .socials img[src*="github"] { filter: invert(1); }
   @media (max-width: 767px) { html .footer__legal { flex-direction: column; align-items: flex-start; } }
   /* teselas de icono casi blancas: el gris azulado por defecto apagaba los logos negros y de color sobre el marino */
@@ -152,6 +154,7 @@ const year = new Date().getFullYear();
         <p>Escríbeme con el puesto o la idea. Te contesto en un par de días como mucho.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="https://www.linkedin.com/in/isaac-juli%C3%A1n/" rel="me noopener" target="_blank">Escríbeme en LinkedIn<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--secondary" href="/cv.pdf" download>Descargar CV (PDF)</a>
     </div>
     <div class="closing__links">
       <div class="grid">
