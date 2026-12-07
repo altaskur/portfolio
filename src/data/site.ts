@@ -8,7 +8,6 @@ export const identity = {
   name:     "Isaac Julián Pavón Ruiz",
   role:     "Frontend Developer",
   location: "Alicante, ES",
-  email:    "altaskur@gmail.com",
   web:      "altaskur.dev",
   status:   "abierto a ofertas",
 };
@@ -74,7 +73,7 @@ export const taglines = [
 
 export const socials = [
   { name: "GitHub",   url: "https://github.com/altaskur",               username: "@altaskur",      description: "Código, proyectos y contribuciones",   color: "#ffffff" },
-  { name: "LinkedIn", url: "https://www.linkedin.com/in/isaac-julian/", username: "isaac-julian",   description: "Networking y experiencia profesional",  color: "#0077b5" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/isaac-juli%C3%A1n/", username: "isaac-julián",   description: "Networking y experiencia profesional",  color: "#0077b5" },
   { name: "Twitch",   url: "https://www.twitch.tv/altaskur",            username: "@altaskur",      description: "Streaming de programación en directo",  color: "#9147ff" },
   { name: "Dev.to",   url: "https://dev.to/altaskur",                   username: "@altaskur",      description: "Artículos técnicos y tutoriales",       color: "#ffffff" },
   { name: "BlueSky",  url: "https://bsky.app/profile/altaskur.live",    username: "@altaskur.live", description: "Pensamientos y comunidad dev",          color: "#1185fe" },

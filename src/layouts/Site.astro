@@ -1,0 +1,173 @@
+---
+/**
+ * Site.astro — layout del rediseño 2027 (design-taste-frontend, tipo "service").
+ * Carga el kit de /public/assets (system, cards, motion, layout, icons) y la paleta sorteada.
+ */
+interface Props {
+  title: string;
+  description: string;
+  moments?: string[];
+}
+const { title, description, moments = [] } = Astro.props;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="es" data-type="software" data-radius="soft" data-buttons="arrow" data-ground="sky" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content="/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://altaskur.dev/">
+<meta name="theme-color" content="#0b1026">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="alternate" type="application/rss+xml" title="Blog de altaskur" href="/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style is:inline>
+  /* fila legal del pie: el texto a la izquierda, las redes a la derecha; en móvil, una cosa bajo otra */
+  html .footer__legal { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: nowrap; }
+  html .footer__fine { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+  html .footer__legal .socials { flex: none; }
+  html .footer__legal .socials img[src*="github"] { filter: invert(1); }
+  @media (max-width: 767px) { html .footer__legal { flex-direction: column; align-items: flex-start; } }
+  /* teselas de icono casi blancas: el gris azulado por defecto apagaba los logos negros y de color sobre el marino */
+  html .ic-tile { --tile-bg: #f4f5fa; --tile-line: rgb(255 255 255 / 0.6); }
+  @media (max-width: 359px) { .nav .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  @media (max-width: 1023px) {
+    .closing__links .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .closing__links .grid > * { grid-column: auto; }
+    .closing__links .grid > :first-child { grid-column: 1 / -1; }
+  }
+:root {
+  --p-bg: #0b1026; --p-surface: #131a38; --p-ink: #eef0f8; --p-muted: #868a9b;
+  --p-accent: #f2547d; --p-accent-ink: #0b1026; --p-action: #f2547d; --p-action-ink: #0b1026;
+  --p-inv-bg: #eef0f8; --p-inv-surface: #dcdee8; --p-inv-ink: #0b1026; --p-inv-muted: #565c6f;
+  --p-inv-accent: #0b1026; --p-inv-accent-ink: #eef0f8; --p-inv-action: #0b1026; --p-inv-action-ink: #eef0f8;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/code/fragment.css">
+<link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="/assets/diagrams/diagram.css">
+<link rel="stylesheet" href="/assets/ui/checklist/fragment.css">
+<script is:inline src="/assets/backgrounds/backgrounds.js"></script>
+<script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+{moments.length > 0 && (
+  <Fragment>
+    <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <link rel="modulepreload" href="/assets/moments/moments.js">
+    <link rel="modulepreload" href="/assets/moments/lib.js">
+    {moments.map((id) => <link rel="modulepreload" href={`/assets/moments/${id}/moment.js`} />)}
+  </Fragment>
+)}
+<slot name="head" />
+</head>
+<body>
+<!-- type: software (site-kind software: a developer's portfolio, a technical subject)
+     deal: hero collage, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band (one light .ground-inverse
+           section dropped: the page broke the rules on request, see home-fx.ts), buttons arrow, lit ground sky, mark: the client's own logo (avatar)
+     palette: the client's own colours from the logo (navy night ground, rose accent, cyan)
+     effect: big scene dot-becomes-the-full-stop (#forma); CSS ground: bg-mist (hero). On request the page goes past the
+           one-effect limit: pinned horizontal gallery, live project visuals, timeline, marquees (src/scripts/home-fx.ts)
+     moments: liquid-type (hero h1), letters-assemble (#sobre-mi)
+     photos: the client's portrait (#sobre-mi); one stand-in from Wikimedia Commons (Alicante, hero) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="/#top"><img class="brand-mark" src="/assets/avatar.webp" alt="" width="28" height="28"><span class="nav__name">altaskur</span></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="/#proyectos">Proyectos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">IA en local</p>
+              <a href="/#tanuki">Tanuki<span>Asistente de voz que no sale de casa</span></a>
+              <a href="/#atanor">Atanor Memoriae<span>Escribir con RAG y un grafo propio</span></a>
+              <a href="/#harvestos">HarvestOS<span>Agentes en un mercado simulado</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Infraestructura y apps</p>
+              <a href="/#homelab">Homelab<span>k3s y GitOps sobre mini PCs</span></a>
+              <a href="/#pancitapp">Pancitapp<span>Menú semanal y lista de la compra</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/#experiencia">Experiencia</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#charlas">Charlas</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#blog">Blog</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#sobre-mi">Sobre mí</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://www.linkedin.com/in/isaac-juli%C3%A1n/" rel="me noopener" target="_blank">Escríbeme en LinkedIn</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <slot />
+</main>
+
+<footer class="footer closing" id="contacto" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Hablemos de tu próximo proyecto</h2>
+        <p>Escríbeme con el puesto o la idea. Te contesto en un par de días como mucho.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://www.linkedin.com/in/isaac-juli%C3%A1n/" rel="me noopener" target="_blank">Escríbeme en LinkedIn<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="/#top"><img class="brand-mark" src="/assets/avatar.webp" alt="" width="28" height="28" loading="lazy">altaskur</a>
+          <p class="footer__lede">Isaac Julián Pavón Ruiz, desarrollador de software en Elda (Alicante).</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Web</h3><ul><li><a href="/#proyectos">Proyectos</a></li><li><a href="/#experiencia">Experiencia</a></li><li><a href="/#sobre-mi">Sobre mí</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Escribo</h3><ul><li><a href="/blog">Blog</a></li><li><a href="https://dev.to/altaskur">dev.to</a></li><li><a href="/rss.xml">RSS</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Directos</h3><ul><li><a href="https://www.youtube.com/@altaskur">YouTube</a></li><li><a href="https://www.twitch.tv/altaskur">Twitch</a></li><li><a href="https://bsky.app/profile/altaskur.live">Bluesky</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <p class="footer__fine"><span>&copy; {year} altaskur. Los nombres y logos de productos son marcas de sus propietarios.</span> <a class="credits" href="/creditos">Créditos de las fotografías</a></p>
+        <div class="socials">
+          <a href="https://github.com/altaskur" aria-label="GitHub"><img src="/assets/icons/si-github.svg" alt="" width="20" height="20" loading="lazy"></a>
+          <a href="https://www.linkedin.com/in/isaac-juli%C3%A1n/" aria-label="LinkedIn"><img src="/assets/icons/linkedin.svg" alt="" width="20" height="20" loading="lazy"></a>
+          <a href="https://www.youtube.com/@altaskur" aria-label="YouTube"><img src="/assets/icons/si-youtube.svg" alt="" width="20" height="20" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script is:inline type="module" src="/assets/system.js"></script>
+<script is:inline type="module" src="/assets/motion/motion.js"></script>
+<script is:inline type="module" src="/assets/layout/layout.js"></script>
+<script is:inline type="module" src="/assets/diagrams/mount.js"></script>
+</body>
+</html>

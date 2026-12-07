@@ -1,0 +1,65 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f134195982.webp",
+   "files": [
+    "photo-f134195982-500.webp",
+    "photo-f134195982-960.webp",
+    "photo-f134195982.webp"
+   ],
+   "id": "f134195982",
+   "alt": "NOIRLab HQ Server Racks (6V6A0375-CC)",
+   "by": "NOIRLab/NSF/AURA/T. Slovinský",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Server_Racks_(6V6A0375-CC).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f33860663.webp",
+   "files": [
+    "photo-f33860663-500.webp",
+    "photo-f33860663-960.webp",
+    "photo-f33860663.webp"
+   ],
+   "id": "f33860663",
+   "alt": "Vista de Alicante, España, 2014-07-04, DD 49",
+   "by": "Diego Delso",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Vista_de_Alicante,_Espa%C3%B1a,_2014-07-04,_DD_49.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f150478676.webp",
+   "files": [
+    "photo-f150478676-500.webp",
+    "photo-f150478676-960.webp",
+    "photo-f150478676.webp"
+   ],
+   "id": "f150478676",
+   "alt": "Alicante July 17 2024",
+   "by": "Mati10justin",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Alicante_July_17_2024.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f104865146.webp",
+   "files": [
+    "photo-f104865146-500.webp",
+    "photo-f104865146-960.webp",
+    "photo-f104865146.webp"
+   ],
+   "id": "f104865146",
+   "alt": "MX brown key switches",
+   "by": "ptm m",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:MX_brown_key_switches.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
