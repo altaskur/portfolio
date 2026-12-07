@@ -1,22 +1,388 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import AboutSection from '../components/AboutSection.astro';
-import ExperienceSection from '../components/ExperienceSection.astro';
-import BentoGrid from '../components/BentoGrid.astro';
-import BlogSection from '../components/BlogSection.astro';
-import MediaSection from '../components/MediaSection.astro';
-import SocialSection from '../components/SocialSection.astro';
-import ScrollToTop from '../components/ScrollToTop.astro';
----
+import Site from "../layouts/Site.astro";
+import { getCollection } from "astro:content";
+import { getArticles, getVideos, fmtDate } from "../lib/feeds";
+import "../styles/home.css";
 
-<Layout title="altaskur — Frontend Developer · Angular · TypeScript · Accessibility">
-	<Hero />
-	<AboutSection />
-	<ExperienceSection />
-	<BentoGrid />
-	<BlogSection />
-	<MediaSection />
-	<SocialSection />
-	<ScrollToTop />
-</Layout>
+const articles = await getArticles(3);
+const [video] = await getVideos(1);
+const posts = await getCollection("blog");
+const postUrl = (k: string) => {
+  const p = posts.find((x) => x.id.toLowerCase().includes(k));
+  return p ? `/blog/${p.id.replace(/\.(md|mdx)$/, "")}` : "/blog";
+};
+
+const icon = (n: string) => `/assets/icons/${n}.svg`;
+type T = { n?: string; i?: string; ink?: boolean; w?: string };
+const stack: T[][] = [
+  [
+    { n: "Servicios de IA de Azure", i: "azure" }, { w: "LLMs y agentes" }, { n: "Python", i: "python" },
+    { w: "RAG" }, { n: "Ollama", i: "ollama", ink: true }, { w: "llama.cpp" },
+    { n: "Claude Code" }, { n: "GitHub Copilot", i: "github", ink: true }, { w: "búsqueda vectorial" },
+  ],
+  [
+    { n: "Azure Service Bus", i: "azure" }, { w: "GitOps" }, { n: "Docker", i: "docker" },
+    { n: "Kubernetes k3s", i: "kubernetes" }, { n: "Argo CD", i: "argo" }, { w: "Azure DevOps" },
+    { n: "Prometheus", i: "prometheus" }, { n: "Grafana", i: "grafana" }, { n: "GitHub Actions", i: "github-actions" }, { w: "SonarQube" },
+  ],
+  [
+    { n: "Angular 18–21", i: "angular" }, { n: "TypeScript", i: "typescript" }, { w: "WCAG 2.2" },
+    { n: "Next.js", i: "nextjs", ink: true }, { n: "Node.js", i: "nodejs" }, { n: "React y React Native", i: "react" },
+    { n: "Storybook", i: "storybook" }, { w: "ARIA" }, { n: "Expo", i: "expo", ink: true }, { w: "Ionic" },
+  ],
+];
+---
+<Site
+  title="altaskur: desarrollador de software, de Angular a la IA, desde Alicante"
+  description="Isaac Julián Pavón Ruiz, desarrollador de software en Elda (Alicante). Integra LLMs y agentes en un equipo de IA y automatización, viene del frontend con Angular y la accesibilidad, y monta IA local en su homelab."
+  moments={["liquid-type", "letters-assemble"]}
+>
+  <Fragment slot="head">
+    <script is:inline>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>
+    <link rel="stylesheet" href="/assets/scenes/scenes.css">
+    <link rel="stylesheet" href="/assets/scenes/full-stop-floods/scene.css">
+  </Fragment>
+
+  <div class="fx-progress" aria-hidden="true"></div>
+  <div class="fx-cursor" aria-hidden="true"></div>
+
+  <!-- HERO: collage sobre bg-mist. Un sobre de mensaje en Python sobre una foto de Alicante (stand-in de Wikimedia
+       hasta que llegue una foto propia); la revisión de accesibilidad llega paso a paso. -->
+  <section class="hero hero--collage bg-mist" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5" data-moment="liquid-type">
+        <h1 id="hero-h" class="mo-lt__type">Desarrollador de software, de Angular a la IA</h1>
+        <p class="hero__lead">Integro LLMs y agentes en un equipo internacional de IA y automatización. Vengo del frontend con Angular, la accesibilidad sigue siendo lo mío y en casa monto IA que corre en local.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://www.linkedin.com/in/isaac-juli%C3%A1n/" rel="me noopener" target="_blank">Escríbeme en LinkedIn<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#proyectos">Ver mis proyectos</a>
+        </div>
+        <p class="hero__proof">Elda (Alicante), en remoto desde 2024. Ponente en DevFest Alicante 2025.</p>
+      </div>
+      <div class="hero__art span-6 start-7" data-visual role="img" aria-label="Un sobre de mensaje en Python que se publica en una cola, con una revisión de accesibilidad que se completa, sobre una vista de Alicante">
+        <img class="hero__photo" src="/assets/img/photo-f33860663-960.webp" srcset="/assets/img/photo-f33860663-500.webp 500w, /assets/img/photo-f33860663-960.webp 960w, /assets/img/photo-f33860663.webp 1280w" sizes="(max-width: 1023px) 92vw, 46vw" alt="" width="1280" height="712" fetchpriority="high" data-source="stand-in" data-subject="Alicante desde el castillo">
+        <div class="ly-piece ly-piece--main" aria-hidden="true">
+          <div class="ui ui-panel ui-code" data-ui="code" data-ui-loop>
+            <div class="ui-code__tabs">
+              <span class="ui-code__tab is-on"><i class="ui-code__lang">PY</i>sobre.py</span>
+              <span class="ui-code__tab"><i class="ui-code__lang">PY</i>bus.py</span>
+              <span class="ui-spacer"></span>
+              <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>eventos</span>
+            </div>
+            <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">@dataclass</span>(frozen=<span class="k">True</span>)</span>
+<span class="ui-code__ln" data-n="2"><span class="k">class</span> <span class="f">Sobre</span>:</span>
+<span class="ui-code__ln" data-n="3">    tipo: str</span>
+<span class="ui-code__ln" data-n="4">    origen: str</span>
+<span class="ui-code__ln is-mark" data-n="5">    datos: dict</span>
+<span class="ui-code__ln" data-n="6" data-note="El backend de la cola se cambia sin tocar a nadie."></span>
+<span class="ui-code__ln" data-n="7"><span class="k">async def</span> <span class="f">publicar</span>(bus, sobre):</span>
+<span class="ui-code__ln" data-n="8" data-note="Quien publica no sabe ni le importa el formato.">    <span class="k">await</span> bus.<span class="f">enviar</span>(sobre)</span></code></pre>
+            <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Un sobre común para todo el equipo.</span></div>
+          </div>
+        </div>
+        <div class="ly-piece ly-note" aria-hidden="true" data-ly-steps="700">
+          <div class="ly-note__row"><h5>Revisión de accesibilidad</h5><span class="ly-note__chip" data-step data-step-at="4">Lista</span></div>
+          <div class="ly-note__line" data-step><i>✓</i><span>Foco visible en cada control</span></div>
+          <div class="ly-note__line" data-step><i>✓</i><span>Nada se dice solo con color</span></div>
+          <div class="ly-note__line" data-step><i>✓</i><span>Errores con aria-live</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- PROYECTOS: galería horizontal fija (GSAP) con cinco proyectos propios, cada uno con su visual vivo -->
+  <section class="section" id="proyectos" aria-labelledby="proyectos-h">
+    <div class="hx">
+      <div class="hx-head">
+        <div class="wrap">
+          <h2 id="proyectos-h" data-fx-words>Proyectos propios con IA local y homelab</h2>
+          <div class="hx-meter" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+      <div class="hx-track">
+
+        <article class="hx-panel" id="tanuki" style="--glow: rgb(63 208 224 / .2)">
+          <span class="hx-num" aria-hidden="true">01</span>
+          <div class="hx-text">
+            <p class="t-label hx-anim">Asistente de voz · local</p>
+            <h3 class="hx-anim">Tanuki</h3>
+            <p class="hx-anim">Un asistente de voz en español que vive en mi casa. Le hablas, te entiende y contesta en tiempo real, y nada sale a internet. Reconocimiento de voz, modelo de lenguaje y síntesis son servicios separados que orquesto con Pipecat, midiendo la latencia de cada etapa para saber dónde se va el tiempo. Como está conectado a Home Assistant, también manda en la casa.</p>
+            <ul class="hx-tags hx-anim"><li>Pipecat</li><li>llama.cpp</li><li>STT y TTS</li><li>Home Assistant</li></ul>
+          </div>
+          <div class="hx-vis hx-anim" role="img" aria-label="Una petición de voz pasa por reconocimiento, modelo de lenguaje y síntesis, y el asistente responde">
+            <div class="vx-voice" aria-hidden="true">
+              <div class="vx-bubble">«Tanuki, enciende la luz del salón»</div>
+              <div class="vx-wave">{Array.from({ length: 28 }).map(() => <i></i>)}</div>
+              <div class="vx-steps">
+                <div class="vx-step"><span>STT</span><span class="vx-lat"><i style="--w: 38%"></i></span></div>
+                <div class="vx-step"><span>LLM</span><span class="vx-lat"><i style="--w: 72%"></i></span></div>
+                <div class="vx-step"><span>TTS</span><span class="vx-lat"><i style="--w: 30%"></i></span></div>
+              </div>
+              <div class="vx-reply">Hecho, luz del salón encendida.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="hx-panel" id="atanor" style="--glow: rgb(242 84 125 / .22)">
+          <span class="hx-num" aria-hidden="true">02</span>
+          <div class="hx-text">
+            <p class="t-label hx-anim">Escritura y conocimiento · 100 % local</p>
+            <h3 class="hx-anim">Atanor Memoriae</h3>
+            <p class="hx-anim">Mi entorno para escribir y pensar. Cada post que publico pasa por aquí: búsqueda vectorial con reranking para recuperar lo que ya sé, un grafo que conecta ideas entre sí y una memoria que aprende de cada corrección que le hago. Todo en mi máquina.</p>
+            <ul class="hx-tags hx-anim"><li>RAG</li><li>embeddings</li><li>reranking</li><li>grafo de conocimiento</li></ul>
+          </div>
+          <div class="hx-vis hx-anim" role="img" aria-label="Un grafo de notas en el que una consulta encuentra tres nodos y la lista de resultados se reordena">
+            <div class="vx-graph" aria-hidden="true">
+              <svg viewBox="0 0 260 220">
+                <path class="gx-base" d="M40 50 L120 40 L200 70 L220 150 L140 180 L60 160 Z M120 40 L140 110 L60 160 M200 70 L140 110 L220 150 M40 50 L140 110 L140 180" />
+                <path class="gx-edge" d="M40 50 L140 110" /><path class="gx-edge" d="M140 110 L200 70" /><path class="gx-edge" d="M140 110 L140 180" />
+                <circle class="gx-node is-dim" cx="120" cy="40" r="6" /><circle class="gx-node is-dim" cx="220" cy="150" r="6" /><circle class="gx-node is-dim" cx="60" cy="160" r="6" />
+                <circle class="gx-node is-hit" cx="40" cy="50" r="8" /><circle class="gx-node" cx="140" cy="110" r="11" /><circle class="gx-node is-hit" cx="200" cy="70" r="8" /><circle class="gx-node is-hit" cx="140" cy="180" r="8" />
+                <text class="gx-label" x="150" y="106">consulta</text>
+              </svg>
+              <ul class="gx-notes">
+                <li class="is-top">Signals frente a RxJS <small>0.91</small></li>
+                <li>Notas de la charla <small>0.84</small></li>
+                <li>Borrador homelab <small>0.77</small></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="hx-panel" id="harvestos" style="--glow: rgb(63 208 224 / .2)">
+          <span class="hx-num" aria-hidden="true">03</span>
+          <div class="hx-text">
+            <p class="t-label hx-anim">Agentes autónomos · experimento</p>
+            <h3 class="hx-anim">HarvestOS</h3>
+            <p class="hx-anim">Un laboratorio de agentes. Simulo un mercado cuya demanda cambia cada poco, con sus imprevistos, y dejo que los agentes decidan solos si cosechar, almacenar o vender. Me sirve para ver cómo razonan cuando el mundo no se está quieto.</p>
+            <ul class="hx-tags hx-anim"><li>agentes</li><li>LLMs</li><li>simulación</li></ul>
+          </div>
+          <div class="hx-vis hx-anim" role="img" aria-label="Un precio que sube y baja y tres agentes que cambian su decisión entre cosechar, almacenar y vender">
+            <div class="vx-market" aria-hidden="true">
+              <div class="mk-head"><span>mercado simulado</span><span class="mk-price">2,80 €/kg</span></div>
+              <svg viewBox="0 0 300 120" preserveAspectRatio="none">
+                <defs><linearGradient id="mkfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3fd0e0" stop-opacity=".35" /><stop offset="1" stop-color="#3fd0e0" stop-opacity="0" /></linearGradient></defs>
+                <polygon class="mk-area" points="0,120 300,120 300,60 0,60" />
+                <polyline class="mk-line" points="0,60 300,60" />
+              </svg>
+              <div class="mk-agents">
+                <div class="mk-agent">agente 1<b data-act="cosechar">cosechar</b></div>
+                <div class="mk-agent">agente 2<b data-act="almacenar">almacenar</b></div>
+                <div class="mk-agent">agente 3<b data-act="vender">vender</b></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="hx-panel" id="homelab" style="--glow: rgb(242 84 125 / .22)">
+          <span class="hx-num" aria-hidden="true">04</span>
+          <div class="hx-text">
+            <p class="t-label hx-anim">Infraestructura · GitOps sin nube</p>
+            <h3 class="hx-anim">Homelab</h3>
+            <p class="hx-anim">Un clúster Kubernetes (k3s) sobre mini PCs, solo con software libre. Forgejo guarda el código, Argo CD despliega lo que entra, Cilium mueve la red y Prometheus con Grafana vigilan. Vuelve solo tras un corte de luz y crecer es enchufar otro nodo. Una antena recibe aviones por ADS-B y satélites, y cambia sola entre los dos.</p>
+            <ul class="hx-tags hx-anim"><li>k3s</li><li>Argo CD</li><li>Forgejo</li><li>Cilium</li><li>Grafana</li></ul>
+            <a class="hx-link hx-anim" href={postUrl("homelab")}>Leer cómo lo monté</a>
+          </div>
+          <div class="hx-vis hx-anim" role="img" aria-label="Un cambio sale de Forgejo, Argo CD lo despliega en tres nodos y un radar muestra aviones cerca">
+            <div class="vx-lab" aria-hidden="true">
+              <div>
+                <div class="lb-flow"><span>Forgejo</span><span>Argo CD</span><span>k3s</span><i class="lb-pulse"></i></div>
+                <div class="lb-nodes">
+                  <div class="lb-node"><i class="lb-led"></i>nodo-1<small>control</small></div>
+                  <div class="lb-node"><i class="lb-led"></i>nodo-2<small>apps</small></div>
+                  <div class="lb-node"><i class="lb-led lb-led--pink"></i>nodo-3<small>IA</small></div>
+                </div>
+              </div>
+              <div class="lb-radar">
+                <div class="lb-sweep"></div>
+                <i class="lb-plane" style="left: 30%; top: 34%"></i><i class="lb-plane" style="left: 64%; top: 58%"></i><i class="lb-plane" style="left: 52%; top: 22%"></i>
+                <span class="lb-cap">ADS-B</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="hx-panel" id="pancitapp" style="--glow: rgb(63 208 224 / .2)">
+          <span class="hx-num" aria-hidden="true">05</span>
+          <div class="hx-text">
+            <p class="t-label hx-anim">App móvil · en desarrollo</p>
+            <h3 class="hx-anim">Pancitapp</h3>
+            <p class="hx-anim">Planifico las comidas de la semana y la lista de la compra sale sola. Empezó como un prototipo hecho con IA y lo estoy convirtiendo en un producto de verdad, en React Native con Expo y desplegado en el homelab. Lo voy contando en el blog.</p>
+            <ul class="hx-tags hx-anim"><li>React Native</li><li>Expo</li><li>homelab</li></ul>
+            <a class="hx-link hx-anim" href={postUrl("pancitapp")}>Leer la historia de Pancitapp</a>
+          </div>
+          <div class="hx-vis hx-anim" role="img" aria-label="La lista de la compra de Pancitapp en un móvil, que se va completando">
+            <div class="vx-phone" aria-hidden="true">
+              <div class="ph-top"><span>9:41</span><span>semana 12</span></div>
+              <div class="ph-title">Lista de la compra<div class="ph-bar"><i></i></div></div>
+              <ul class="ph-list">
+                <li class="ph-item">Tomates</li><li class="ph-item">Garbanzos</li><li class="ph-item">Pan de pueblo</li><li class="ph-item">Aguacates</li><li class="ph-item">Arroz bomba</li><li class="ph-item">Limones</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <a class="hx-more" href="https://github.com/altaskur">Más en GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA: línea de tiempo que se dibuja con el scroll, cifras que cuentan -->
+  <section class="section" id="experiencia" aria-labelledby="xp-h">
+    <div class="wrap">
+      <div class="xp">
+        <div class="xp-side">
+          <h2 id="xp-h" data-fx-words>Experiencia en Convotis Iberia</h2>
+          <p class="t-lead">Desarrollador de software en remoto desde agosto de 2024. Entré en prácticas de frontend y hoy estoy en el equipo de IA y automatización.</p>
+          <div class="xp-stats">
+            <div class="xp-stat"><b><span data-count="90">90</span>+</b><span>en Lighthouse, en las cuatro categorías</span></div>
+            <div class="xp-stat"><b data-count="5">5</b><span>proyectos a la vez sin perder un plazo</span></div>
+            <div class="xp-stat"><b data-count="21">21</b><span>la versión de Angular que llevé a producción</span></div>
+          </div>
+        </div>
+        <ol class="tl">
+          <li class="tl-line" aria-hidden="true"><i></i></li>
+          <li class="tl-item">
+            <span class="tl-when">2026 – hoy</span>
+            <h3>Equipo de IA y automatización</h3>
+            <ul>
+              <li>Meto LLMs y agentes en procesos de automatización reales, con los servicios de IA de Azure y Python.</li>
+              <li>Diseñé la capa de mensajería del equipo sobre Azure Service Bus: no depende del backend ni del formato y usa sobres al estilo CloudEvents. Hoy la usa todo el equipo y se está extendiendo al resto de repositorios.</li>
+              <li>Saqué la lógica repetida a bibliotecas compartidas, levanté el entorno local en Docker donde se prueba todo antes de Azure y construyo el panel en Next.js que también usa negocio.</li>
+            </ul>
+          </li>
+          <li class="tl-item">
+            <span class="tl-when">2024 – 2026</span>
+            <h3>Frontend con Angular</h3>
+            <ul>
+              <li>Referente técnico de un producto agrotecnológico de principio a fin: levanté su arquitectura en Angular con SSR, la mantuve de la versión 18 a la 21 y hoy está en producción, con sus componentes documentados en Storybook.</li>
+              <li>Una app multiidioma para tablets con Ionic que usan equipos comerciales de varios países, y un frontend generado con IA que reconstruí hasta pasar de 90 en las cuatro categorías de Lighthouse.</li>
+              <li>Empujé la accesibilidad WCAG 2.1 y 2.2 por iniciativa propia y negocié con diseño quitar patrones que la rompían.</li>
+            </ul>
+          </li>
+          <li class="tl-item">
+            <span class="tl-when">mar – jul 2024</span>
+            <h3>Prácticas de frontend</h3>
+            <ul><li>Testing y bases de Angular. Al terminar pasé a contrato a jornada completa.</li></ul>
+          </li>
+          <li class="tl-item">
+            <span class="tl-when">2015 – 2018</span>
+            <h3>Antes del código: soporte técnico</h3>
+            <ul><li>Tres años reparando equipos y atendiendo a clientes en Electropavon, en Petrer. De ahí viene mi manía de pensar en quien usa lo que hago.</li></ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK: tres cintas de herramientas que corren con el scroll -->
+  <section class="section" id="stack" aria-labelledby="stack-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stack-h" data-fx-words>Herramientas del trabajo y de casa</h2>
+        <p>Arriba la IA, en medio la infraestructura, abajo el frontend. Kubernetes, Argo CD y React los uso en mis proyectos propios.</p>
+      </div>
+    </div>
+    <div class="mq" role="list" aria-label="Herramientas">
+      {stack.map((row) => (
+        <div class="mq-row">
+          <div class="mq-inner">
+            {row.map((t) =>
+              t.w ? (
+                <span class="mq-item mq-item--word" role="listitem">{t.w}</span>
+              ) : (
+                <span class="mq-item" role="listitem">
+                  {t.i && <span class="ic-tile ic-tile--40"><img class={`ic ic-40${t.ink ? " ic-ink" : ""}`} src={icon(t.i)} alt="" width="40" height="40" loading="lazy" /></span>}
+                  {t.n}
+                </span>
+              ),
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FORMA DE TRABAJAR: la escena grande (full-stop-floods), más lenta y con el corte al rosa de marca -->
+  <section class="sc" id="forma" data-big-scene="full-stop-floods" data-big-scene-opts='{"cut": true, "hold": 2}' style="--h: 1" aria-labelledby="forma-h">
+    <div class="sc__stage">
+      <h2 class="dfs__line" id="forma-h">Software que aguanta años.</h2>
+      <p class="dfs__sub">Accesible de serie, tipado y probado, en cambios pequeños que se revisan en diez minutos.</p>
+    </div>
+  </section>
+
+  <!-- CHARLAS Y COMUNIDAD: la frase gigante cruza la pantalla -->
+  <section class="section" id="charlas" aria-labelledby="charlas-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="charlas-h" data-fx-words>Charlas, artículos y directos</h2>
+      </div>
+      <div class="giant" aria-hidden="true">
+        <div class="giant-run"><span>DevFest Alicante 2025</span> · <em>Accesibilidad en dos tiempos</em> · <span>GDG Alicante</span></div>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <ul class="rows">
+            <li><span class="rows__name">Accesibilidad en dos tiempos</span><p>DevFest Alicante 2025, con Carolina Ruzafa Peña: la misma interfaz vista desde diseño y desde el código.</p><span class="rows__value">2025</span></li>
+            <li><span class="rows__name">Express.js desde cero</span><p>Sesión formativa en los Talleres DonWeb.</p></li>
+            <li><span class="rows__name">Artículos en dev.to</span><p>Angular, CI/CD con GitHub Actions, tipos de OpenAPI con NSwag y cómo dejar un proyecto bien atado desde el primer commit.</p></li>
+          </ul>
+          <p><a class="link" href="https://dev.to/altaskur">Leer en dev.to</a></p>
+        </div>
+        {video && (
+          <a class="media-tile span-6 start-7" href={video.url}>
+            <div class="frame frame--photo"><img class="frame__img" src={video.thumb} srcset={`${video.thumb.replace("maxresdefault", "hqdefault")} 480w, ${video.thumb} 1280w`} sizes="(max-width: 1023px) 92vw, 50vw" alt={`Miniatura del vídeo: ${video.title}`} width="1280" height="720" onerror="this.onerror=null;this.srcset='';this.src=this.src.replace('maxresdefault','hqdefault')" loading="lazy" data-source="client" data-subject="vídeo de YouTube de altaskur"></div>
+            <p class="t-card">{video.title}</p>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG: tres artículos que caen en abanico -->
+  <section class="section" id="blog" style="--hm: 2" aria-labelledby="blog-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="blog-h" data-fx-words>Artículos sobre Angular, IA y homelab</h2>
+        <a class="link" href="/blog">Leer el blog</a>
+      </div>
+      <div class="grid">
+        {articles.map((a) => (
+          <a class="card span-4" href={a.url}>
+            <div class="panel panel--top frame frame--photo">
+              {a.cover && <img class="frame__img" src={a.cover} srcset={a.cover.includes("/thumbs/") ? `${a.cover.replace(".webp", "-400.webp")} 400w, ${a.cover} 800w` : a.cover.includes("width=1000,height=500") ? `${a.cover.replace("width=1000,height=500", "width=500,height=250")} 500w, ${a.cover} 1000w` : undefined} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw" alt="" width="800" height="450" loading="lazy" data-source="client" data-subject="portada del artículo" />}
+            </div>
+            <p class="t-label muted">{a.source === "devto" ? "dev.to" : "altaskur.dev"} · {fmtDate(a.date)}</p>
+            <h3>{a.title}</h3>
+            <p>{a.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ: letters-assemble en el título y el retrato que se abre en círculo -->
+  <section class="section" id="sobre-mi" style="--hm: 2" data-moment="letters-assemble" data-moment-opts='{"spread": 1.2}' aria-labelledby="sobre-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sobre-h" class="mo-la__type">Isaac, desde Elda</h2>
+      </div>
+      <div class="grid grid--top fill">
+        <div class="span-6 stack-4">
+          <p class="t-lead">Empecé reparando ordenadores detrás de un mostrador. Luego vinieron el ciclo de Sistemas, el de Desarrollo Web y unas prácticas que acabaron en contrato. Hoy hago software, y fuera del trabajo sigo montando cosas: IA en local, el homelab y lo que surja.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Formación</span><p>Grado Superior en Desarrollo de Aplicaciones Web y Grado Medio en Sistemas Microinformáticos y Redes, en el IES Poeta Paco Mollà de Petrer.</p></li>
+            <li><span class="rows__name">Idiomas</span><p>Español nativo. Inglés B2: leo y escribo inglés técnico con soltura; la conversación la sigo practicando.</p></li>
+            <li><span class="rows__name">Dónde</span><p>Elda (Alicante), trabajando en remoto.</p></li>
+          </ul>
+        </div>
+        <div class="frame frame--photo about-photo span-6 start-7" data-visual>
+          <img class="frame__img" src="/assets/img/retrato-800.webp" srcset="/assets/img/retrato-400.webp 400w, /assets/img/retrato-800.webp 800w" sizes="(max-width: 1023px) 92vw, 40vw" alt="Isaac Julián Pavón Ruiz, con gafas, pelo largo y barba" width="800" height="800" loading="lazy" data-source="client" data-subject="retrato de Isaac">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>import "../scripts/home-fx.ts";</script>
+  <script type="module" is:inline src="/assets/scenes/scenes.js"></script>
+</Site>
