@@ -1,6 +1,6 @@
 ---
 import Site from "../../layouts/Site.astro";
-import { getArticles, fmtDate } from "../../lib/feeds";
+import { getArticles, fmtDate, coverSrcset } from "../../lib/feeds";
 import "../../styles/blog.css";
 
 // todo: los artículos propios y los de dev.to, del más nuevo al más viejo
@@ -10,13 +10,7 @@ const [feature, ...rest] = posts;
 const localCount = rest.filter((p) => p.source === "local").length;
 const devtoCount = rest.length - localCount;
 
-// srcset de las miniaturas propias (400/800) y de las portadas de dev.to (500/1000)
-const srcset = (c: string) =>
-  c.includes("/thumbs/")
-    ? `${c.replace(".webp", "-400.webp")} 400w, ${c} 800w`
-    : c.includes("width=1000,height=500")
-      ? `${c.replace("width=1000,height=500", "width=500,height=250")} 500w, ${c} 1000w`
-      : undefined;
+const srcset = coverSrcset;
 const ext = (p: { source: string }) => (p.source === "devto" ? { target: "_blank", rel: "noopener" } : {});
 ---
 <Site title="Blog de altaskur: Angular, accesibilidad, IA en local y homelab" description="Artículos de Isaac (altaskur) sobre Angular, accesibilidad, IA en local y el homelab: lo que monto, lo que rompo y lo que aprendo por el camino.">
@@ -64,7 +58,7 @@ const ext = (p: { source: string }) => (p.source === "devto" ? { target: "_blank
         {rest.map((a) => (
           <a class="card span-4 bl-card" href={a.url} {...ext(a)} data-source={a.source}>
             <div class="panel panel--top frame frame--photo">
-              {a.cover && <img class="frame__img" src={a.cover} srcset={srcset(a.cover)} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw" alt="" width="800" height="450" loading="lazy" data-source="client" data-subject="portada del artículo" />}
+              {a.cover && <img class="frame__img" src={a.cover} srcset={srcset(a.cover)} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, min(30vw, 380px)" alt="" width="800" height="450" loading="lazy" data-source="client" data-subject="portada del artículo" />}
             </div>
             <p class="t-label muted">{a.source === "devto" ? "dev.to" : "altaskur.dev"} · {fmtDate(a.date)}</p>
             <h3>{a.title}</h3>

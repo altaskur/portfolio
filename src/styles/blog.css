@@ -32,7 +32,7 @@ main > section.bl { height: auto; min-height: 0; max-height: none; }
 @media (max-width: 1023px) { .bl-feature { grid-template-columns: 1fr; } }
 
 .bl-list { padding-top: var(--s-9, 96px); }
-.bl-filter .tab span { opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.bl-filter .tab span { margin-left: 4px; font-variant-numeric: tabular-nums; }
 .bl-filter .tab[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .bl-grid { row-gap: var(--s-7, 48px); }
 .bl-card[hidden] { display: none; }
@@ -64,7 +64,7 @@ main > section.bl { height: auto; min-height: 0; max-height: none; }
 .bl-toc__bar i { display: block; height: 100%; background: linear-gradient(180deg, #f2547d, #3fd0e0); transform: scaleY(0); transform-origin: 50% 0; }
 .bl-toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
 .bl-toc a { display: grid; grid-template-columns: 24px 1fr; gap: 8px; padding: 6px 0; font-size: 14px; line-height: 1.45; color: var(--muted); text-decoration: none; transition: color .2s, transform .3s var(--ease, ease); }
-.bl-toc a span { font-family: var(--font-mono); font-size: 11px; padding-top: 2px; opacity: .7; }
+.bl-toc a span { font-family: var(--font-mono); font-size: 11px; padding-top: 2px; }
 .bl-toc a:hover { color: var(--ink); }
 .bl-toc a.is-active { color: var(--ink); transform: translateX(4px); }
 .bl-toc a.is-active span { color: var(--p-accent); opacity: 1; }

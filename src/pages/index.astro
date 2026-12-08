@@ -1,7 +1,8 @@
 ---
 import Site from "../layouts/Site.astro";
 import { getCollection } from "astro:content";
-import { getArticles, getVideos, fmtDate } from "../lib/feeds";
+import { getArticles, getVideos, fmtDate, coverSrcset } from "../lib/feeds";
+import "../styles/scenes.css";
 import "../styles/home.css";
 
 const articles = await getArticles(3);
@@ -39,8 +40,8 @@ const stack: T[][] = [
 >
   <Fragment slot="head">
     <script is:inline>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>
-    <link rel="stylesheet" href="/assets/scenes/scenes.css">
-    <link rel="stylesheet" href="/assets/scenes/full-stop-floods/scene.css">
+    <link rel="stylesheet" href="/assets/scenes/scenes.css" disabled>
+    <link rel="stylesheet" href="/assets/scenes/full-stop-floods/scene.css" disabled>
   </Fragment>
 
   <div class="fx-progress" aria-hidden="true"></div>
@@ -61,8 +62,8 @@ const stack: T[][] = [
         <p class="hero__proof">Elda (Alicante), en remoto desde 2024. Ponente en DevFest Alicante 2025.</p>
       </div>
       <div class="hero__art span-6 start-7" data-visual role="img" aria-label="Un sobre de mensaje en Python que se publica en una cola, con una revisión de accesibilidad que se completa, sobre una vista de Alicante">
-        <img class="hero__photo" src="/assets/img/photo-f33860663-960.webp" srcset="/assets/img/photo-f33860663-500.webp 500w, /assets/img/photo-f33860663-960.webp 960w, /assets/img/photo-f33860663.webp 1280w" sizes="(max-width: 1023px) 92vw, 46vw" alt="" width="1280" height="712" fetchpriority="high" data-source="stand-in" data-subject="Alicante desde el castillo">
-        <div class="ly-piece ly-piece--main" aria-hidden="true">
+        <img class="hero__photo" src="/assets/img/photo-f33860663-960.webp" srcset="/assets/img/photo-f33860663-500.webp 500w, /assets/img/photo-f33860663-720.webp 720w, /assets/img/photo-f33860663-960.webp 960w, /assets/img/photo-f33860663.webp 1280w" sizes="(max-width: 1023px) 92vw, min(46vw, 620px)" alt="" width="1280" height="712" fetchpriority="high" data-source="stand-in" data-subject="Alicante desde el castillo">
+        <div class="ly-piece ly-piece--main" aria-hidden="true" inert>
           <div class="ui ui-panel ui-code" data-ui="code" data-ui-loop>
             <div class="ui-code__tabs">
               <span class="ui-code__tab is-on"><i class="ui-code__lang">PY</i>sobre.py</span>
@@ -334,7 +335,7 @@ const stack: T[][] = [
         </div>
         {video && (
           <a class="media-tile span-6 start-7" href={video.url}>
-            <div class="frame frame--photo"><img class="frame__img" src={video.thumb} srcset={`${video.thumb.replace("maxresdefault", "hqdefault")} 480w, ${video.thumb} 1280w`} sizes="(max-width: 1023px) 92vw, 50vw" alt={`Miniatura del vídeo: ${video.title}`} width="1280" height="720" onerror="this.onerror=null;this.srcset='';this.src=this.src.replace('maxresdefault','hqdefault')" loading="lazy" data-source="client" data-subject="vídeo de YouTube de altaskur"></div>
+            <div class="frame frame--photo"><img class="frame__img" src={video.thumb} srcset={`${video.thumb.replace("maxresdefault", "hqdefault")} 480w, ${video.thumb.replace("maxresdefault", "sddefault")} 640w, ${video.thumb} 1280w`} sizes="(max-width: 1023px) 92vw, min(50vw, 600px)" alt={`Miniatura del vídeo: ${video.title}`} width="1280" height="720" onerror="this.onerror=null;this.srcset='';this.src=this.src.replace('maxresdefault','hqdefault')" loading="lazy" data-source="client" data-subject="vídeo de YouTube de altaskur"></div>
             <p class="t-card">{video.title}</p>
           </a>
         )}
@@ -353,7 +354,7 @@ const stack: T[][] = [
         {articles.map((a) => (
           <a class="card span-4" href={a.url}>
             <div class="panel panel--top frame frame--photo">
-              {a.cover && <img class="frame__img" src={a.cover} srcset={a.cover.includes("/thumbs/") ? `${a.cover.replace(".webp", "-400.webp")} 400w, ${a.cover} 800w` : a.cover.includes("width=1000,height=500") ? `${a.cover.replace("width=1000,height=500", "width=500,height=250")} 500w, ${a.cover} 1000w` : undefined} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw" alt="" width="800" height="450" loading="lazy" data-source="client" data-subject="portada del artículo" />}
+              {a.cover && <img class="frame__img" src={a.cover} srcset={coverSrcset(a.cover)} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, min(30vw, 380px)" alt="" width="800" height="450" loading="lazy" data-source="client" data-subject="portada del artículo" />}
             </div>
             <p class="t-label muted">{a.source === "devto" ? "dev.to" : "altaskur.dev"} · {fmtDate(a.date)}</p>
             <h3>{a.title}</h3>
@@ -380,7 +381,7 @@ const stack: T[][] = [
           </ul>
         </div>
         <div class="frame frame--photo about-photo span-6 start-7" data-visual>
-          <img class="frame__img" src="/assets/img/retrato-800.webp" srcset="/assets/img/retrato-400.webp 400w, /assets/img/retrato-800.webp 800w" sizes="(max-width: 1023px) 92vw, 40vw" alt="Isaac Julián Pavón Ruiz, con gafas, pelo largo y barba" width="800" height="800" loading="lazy" data-source="client" data-subject="retrato de Isaac">
+          <img class="frame__img" src="/assets/img/retrato-800.webp" srcset="/assets/img/retrato-400.webp 400w, /assets/img/retrato-600.webp 600w, /assets/img/retrato-800.webp 800w" sizes="(max-width: 1023px) 92vw, min(40vw, 580px)" alt="Isaac Julián Pavón Ruiz, con gafas, pelo largo y barba" width="800" height="800" loading="lazy" data-source="client" data-subject="retrato de Isaac">
         </div>
       </div>
     </div>

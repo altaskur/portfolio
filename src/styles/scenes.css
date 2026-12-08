@@ -1,0 +1,3 @@
+/* CSS de la escena de la portada, junto al del resto de la página; los <link disabled> del head evitan que scenes.js lo vuelva a cargar */
+@import "../../public/assets/scenes/scenes.css";
+@import "../../public/assets/scenes/full-stop-floods/scene.css";
