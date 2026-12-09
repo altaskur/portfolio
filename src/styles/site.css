@@ -3,8 +3,6 @@
   html .footer__legal { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: nowrap; }
   html .footer__fine { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
   html .footer__legal .socials { flex: none; }
-  /* el botón del CV, bajo el grande de contacto: a su tamaño, no a lo ancho */
-  .closing__cta > .btn--secondary { align-self: flex-start; }
   html .footer__legal .socials img[src*="github"] { filter: invert(1); }
   @media (max-width: 767px) { html .footer__legal { flex-direction: column; align-items: flex-start; } }
   /* teselas de icono casi blancas: el gris azulado por defecto apagaba los logos negros y de color sobre el marino */
