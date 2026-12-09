@@ -97,10 +97,14 @@
 .lb-flow::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgb(255 255 255 / .2); }
 .lb-flow span { position: relative; padding: 6px 10px; border-radius: 8px; background: #1b2350; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
 .lb-pulse { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #f2547d; box-shadow: 0 0 14px #f2547d; }
-.lb-nodes { display: grid; gap: 10px; }
-.lb-node { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgb(255 255 255 / .06); font: 500 13px var(--font-mono); }
+.lb-nodes { display: grid; gap: 8px; }
+.lb-node { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: rgb(255 255 255 / .06); font: 500 13px var(--font-mono); }
 .lb-node small { margin-left: auto; color: rgb(255 255 255 / .5); }
-.lb-led { width: 8px; height: 8px; border-radius: 50%; background: #3fd0e0; box-shadow: 0 0 8px #3fd0e0; }
+/* el PC con GPU va aparte, con borde discontinuo: no es un nodo del clúster */
+.lb-ext { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; padding: 10px 14px; border-radius: 12px; border: 1px dashed rgb(242 84 125 / .55); font: 500 13px var(--font-mono); }
+.lb-ext small { margin-left: auto; color: rgb(255 255 255 / .5); }
+.lb-node small, .lb-ext small { text-align: right; }
+.lb-led { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #3fd0e0; box-shadow: 0 0 8px #3fd0e0; }
 .lb-led--pink { background: #f2547d; box-shadow: 0 0 8px #f2547d; }
 .lb-radar { position: relative; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, transparent 32%, rgb(63 208 224 / .18) 33%, transparent 34%, transparent 65%, rgb(63 208 224 / .18) 66%, transparent 67%), #0b1026; box-shadow: inset 0 0 0 1px rgb(63 208 224 / .35); overflow: hidden; }
 .lb-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgb(63 208 224 / .55), transparent 22%); }
@@ -214,3 +218,28 @@ main > section#experiencia, main > section#stack { height: auto; min-height: 100
 #charlas { overflow-x: clip; }
 main > section#sobre-mi, main > section#blog, main > section#charlas { height: auto; min-height: 100svh; max-height: none; }
 #sobre-mi .grid.fill { flex: none; }
+
+/* móvil: el panel de código del hero no cabía en los 220px que el kit da al collage y se cortaba por abajo.
+   El collage crece con el panel, que pasa al flujo (sigue saliendo por la derecha, como en escritorio). */
+@media (max-width: 639px) {
+  .hero__art { flex: none; height: auto; min-height: 0; }
+  .hero__art > .ly-piece--main { position: relative; left: auto; top: auto; margin: var(--s-4) 0 var(--s-4) var(--s-4); }
+  .hero__art .ly-piece--main .ui-code__pre { min-height: 0; }
+}
+/* móvil: el grafo de Atanor y sus notas, uno encima de otro (lado a lado el grafo quedaba diminuto) */
+@media (max-width: 639px) {
+  .vx-graph { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .vx-graph svg { max-height: 200px; }
+}
+/* las tarjetas de proyecto recortan sin ser desplazables: con overflow hidden, un foco o un scrollIntoView
+   las desplazaba por dentro (por el halo de ::before) y dejaban un hueco vacío bajo el visual */
+.hx-panel { overflow: clip; }
+/* móvil: el homelab en una columna (lado a lado, el radar pisaba los nodos y los textos se partían) */
+@media (max-width: 639px) {
+  .vx-lab { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .vx-lab .lb-flow span { white-space: nowrap; }
+  .lb-radar { width: min(200px, 70%); justify-self: center; }
+}
+@media (max-width: 639px) { .lb-ext small { flex-basis: 100%; margin-left: 18px; text-align: left; } }
+/* móvil: la frase se parte en dos líneas alineadas a la izquierda; la línea de debajo, igual */
+@media (max-width: 767px) { #forma.is-live .dfs__sub { text-align: left; margin-inline: 0; align-self: flex-start; justify-self: start; } }

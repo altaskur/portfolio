@@ -1,0 +1,30 @@
+/* reglas propias del layout y la paleta sorteada: van después del kit para que la paleta gane a sus valores por defecto */
+  /* fila legal del pie: el texto a la izquierda, las redes a la derecha; en móvil, una cosa bajo otra */
+  html .footer__legal { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: nowrap; }
+  html .footer__fine { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+  html .footer__legal .socials { flex: none; }
+  /* el botón del CV, bajo el grande de contacto: a su tamaño, no a lo ancho */
+  .closing__cta > .btn--secondary { align-self: flex-start; }
+  html .footer__legal .socials img[src*="github"] { filter: invert(1); }
+  @media (max-width: 767px) { html .footer__legal { flex-direction: column; align-items: flex-start; } }
+  /* teselas de icono casi blancas: el gris azulado por defecto apagaba los logos negros y de color sobre el marino */
+  html .ic-tile { --tile-bg: #f4f5fa; --tile-line: rgb(255 255 255 / 0.6); }
+  @media (max-width: 359px) { .nav .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  @media (max-width: 1023px) {
+    .closing__links .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .closing__links .grid > * { grid-column: auto; }
+    .closing__links .grid > :first-child { grid-column: 1 / -1; }
+  }
+:root {
+  --p-bg: #0b1026; --p-surface: #131a38; --p-ink: #eef0f8; --p-muted: #868a9b;
+  --p-accent: #f2547d; --p-accent-ink: #0b1026; --p-action: #f2547d; --p-action-ink: #0b1026;
+  --p-inv-bg: #eef0f8; --p-inv-surface: #dcdee8; --p-inv-ink: #0b1026; --p-inv-muted: #565c6f;
+  --p-inv-accent: #0b1026; --p-inv-accent-ink: #eef0f8; --p-inv-action: #0b1026; --p-inv-action-ink: #eef0f8;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}

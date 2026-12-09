@@ -23,7 +23,7 @@ export interface Video {
 
 const PLAYLIST_ID = "PLlgeLnJGwhJHCo99dHeQsQoIWi4Elj_W8";
 
-export async function getArticles(limit = 3): Promise<Article[]> {
+export async function getArticles(limit = 3, devtoPerPage = 6): Promise<Article[]> {
   const local = (await getCollection("blog", ({ data }) => !data.draft)).map((post) => ({
     title: post.data.title,
     description: post.data.description,
@@ -38,7 +38,7 @@ export async function getArticles(limit = 3): Promise<Article[]> {
 
   let devto: Article[] = [];
   try {
-    const res = await fetch("https://dev.to/api/articles?username=altaskur&per_page=6");
+    const res = await fetch(`https://dev.to/api/articles?username=altaskur&per_page=${devtoPerPage}`);
     if (res.ok) {
       const data = await res.json();
       devto = data.map((a: any) => ({
@@ -78,3 +78,13 @@ export async function getVideos(limit = 3): Promise<Video[]> {
 
 export const fmtDate = (d: Date) =>
   d.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" });
+
+// srcset de una portada: las miniaturas propias (400/600/800) y las de dev.to, que se piden al tamaño justo
+export function coverSrcset(c: string | null): string | undefined {
+  if (!c) return undefined;
+  if (c.includes("/thumbs/")) return `${c.replace(".webp", "-400.webp")} 400w, ${c.replace(".webp", "-600.webp")} 600w, ${c} 800w`;
+  const m = c.match(/width=1000,height=(\d+)/);
+  if (!m) return undefined;
+  const h = Number(m[1]);
+  return [400, 600, 1000].map((w) => `${c.replace(m[0], `width=${w},height=${Math.round((h * w) / 1000)}`)} ${w}w`).join(", ");
+}

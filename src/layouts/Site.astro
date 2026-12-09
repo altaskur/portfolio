@@ -7,9 +7,15 @@ interface Props {
   title: string;
   description: string;
   moments?: string[];
+  image?: string;
+  ogType?: "website" | "article";
 }
-const { title, description, moments = [] } = Astro.props;
+const { title, description, moments = [], image = "/og/home.png", ogType = "website" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, "https://altaskur.dev").href;
+const ogImage = image.startsWith("http") ? image : `https://altaskur.dev${image}`;
 const year = new Date().getFullYear();
+import "../styles/kit.css";
+import "../styles/site.css";
 ---
 <!doctype html>
 <html lang="es" data-type="software" data-radius="soft" data-buttons="arrow" data-ground="sky" data-motion>
@@ -18,61 +24,29 @@ const year = new Date().getFullYear();
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content={description}>
-<meta property="og:type" content="website">
+<meta property="og:type" content={ogType}>
+<meta property="og:url" content={canonical}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:image" content="/og/home.png">
+<meta property="og:image" content={ogImage}>
+<meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://altaskur.dev/">
+<meta name="twitter:image" content={ogImage}>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/favicon-192.png">
+<link rel="canonical" href={canonical}>
 <meta name="theme-color" content="#0b1026">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="alternate" type="application/rss+xml" title="Blog de altaskur" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/system.css">
-<link rel="stylesheet" href="/assets/ui/cards.css">
-<link rel="stylesheet" href="/assets/motion/motion.css">
-<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="/assets/layout/layout.css">
-<link rel="stylesheet" href="/assets/icons/icon.css">
-<style is:inline>
-  /* fila legal del pie: el texto a la izquierda, las redes a la derecha; en móvil, una cosa bajo otra */
-  html .footer__legal { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: nowrap; }
-  html .footer__fine { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
-  html .footer__legal .socials { flex: none; }
-  html .footer__legal .socials img[src*="github"] { filter: invert(1); }
-  @media (max-width: 767px) { html .footer__legal { flex-direction: column; align-items: flex-start; } }
-  /* teselas de icono casi blancas: el gris azulado por defecto apagaba los logos negros y de color sobre el marino */
-  html .ic-tile { --tile-bg: #f4f5fa; --tile-line: rgb(255 255 255 / 0.6); }
-  @media (max-width: 359px) { .nav .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
-  @media (max-width: 1023px) {
-    .closing__links .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .closing__links .grid > * { grid-column: auto; }
-    .closing__links .grid > :first-child { grid-column: 1 / -1; }
-  }
-:root {
-  --p-bg: #0b1026; --p-surface: #131a38; --p-ink: #eef0f8; --p-muted: #868a9b;
-  --p-accent: #f2547d; --p-accent-ink: #0b1026; --p-action: #f2547d; --p-action-ink: #0b1026;
-  --p-inv-bg: #eef0f8; --p-inv-surface: #dcdee8; --p-inv-ink: #0b1026; --p-inv-muted: #565c6f;
-  --p-inv-accent: #0b1026; --p-inv-accent-ink: #eef0f8; --p-inv-action: #0b1026; --p-inv-action-ink: #eef0f8;
-  --font-display: "Funnel Display", system-ui, sans-serif;
-  --font-text: "Funnel Sans", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-  --ly-scale: 0.98;
-}
-</style>
-<link rel="stylesheet" href="/assets/ui/base.css">
-<link rel="stylesheet" href="/assets/ui/code/fragment.css">
-<link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css">
-<link rel="stylesheet" href="/assets/diagrams/diagram.css">
-<link rel="stylesheet" href="/assets/ui/checklist/fragment.css">
-<script is:inline src="/assets/backgrounds/backgrounds.js"></script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap"></noscript>
+<!-- el CSS del kit va en un solo archivo (src/styles/kit.css). Los enlaces desactivados de abajo no se descargan: solo le dicen a ui.js que su CSS ya está cargado, para que no lo vuelva a inyectar al final -->
+<link rel="stylesheet" href="/assets/ui/base.css" disabled>
+<link rel="stylesheet" href="/assets/ui/code/fragment.css" disabled>
 <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 {moments.length > 0 && (
   <Fragment>
@@ -82,9 +56,14 @@ const year = new Date().getFullYear();
     {moments.map((id) => <link rel="modulepreload" href={`/assets/moments/${id}/moment.js`} />)}
   </Fragment>
 )}
+{import.meta.env.PROD && (
+  <script is:inline defer src="https://cdn.tempooanalytics.eu/analytics.js" data-site="altaskur---portfolio-j3Z9VQ" data-key="LcIZ32VeSrT_pX-AgK65638hUjAVp8HJQUe0xAkHBxw"></script>
+)}
 <slot name="head" />
 </head>
 <body>
+<!-- backgrounds.js lee la paleta ya cargada: va al principio del body, después del CSS del head y antes del primer pintado -->
+<script is:inline src="/assets/backgrounds/backgrounds.js"></script>
 <!-- type: software (site-kind software: a developer's portfolio, a technical subject)
      deal: hero collage, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band (one light .ground-inverse
            section dropped: the page broke the rules on request, see home-fx.ts), buttons arrow, lit ground sky, mark: the client's own logo (avatar)
@@ -142,6 +121,7 @@ const year = new Date().getFullYear();
         <p>Escríbeme con el puesto o la idea. Te contesto en un par de días como mucho.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="https://www.linkedin.com/in/isaac-juli%C3%A1n/" rel="me noopener" target="_blank">Escríbeme en LinkedIn<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--secondary" href="/cv.pdf" download>Descargar CV (PDF)</a>
     </div>
     <div class="closing__links">
       <div class="grid">

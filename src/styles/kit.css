@@ -1,0 +1,12 @@
+/* el kit de tasteskill (public/assets), en el orden en que se enlazaba: Astro lo junta y lo minifica en un solo archivo */
+@import "../../public/assets/system.css";
+@import "../../public/assets/ui/cards.css";
+@import "../../public/assets/motion/motion.css";
+@import "../../public/assets/backgrounds/backgrounds.css";
+@import "../../public/assets/layout/layout.css";
+@import "../../public/assets/icons/icon.css";
+@import "../../public/assets/ui/base.css";
+@import "../../public/assets/ui/code/fragment.css";
+@import "../../public/assets/ui/terminal-run/fragment.css";
+@import "../../public/assets/diagrams/diagram.css";
+@import "../../public/assets/ui/checklist/fragment.css";
